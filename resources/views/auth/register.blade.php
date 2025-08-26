@@ -8,9 +8,10 @@
     <div class="bg-white p-8 rounded-lg shadow-lg w-96">
         <h2 class="text-2xl font-bold mb-6 text-center">Register</h2>
 
+        {{-- Pesan error --}}
         @if ($errors->any())
-            <div class="text-red-500 mb-4">
-                <ul>
+            <div class="bg-red-100 text-red-600 p-3 rounded mb-4">
+                <ul class="list-disc pl-5">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -18,29 +19,32 @@
             </div>
         @endif
 
-        <form method="POST" action="/register">
+        <form method="POST" action="{{ route('register') }}">
             @csrf
             <div class="mb-4">
-                <label>Nama</label>
-                <input type="text" name="nama" class="w-full p-2 border rounded" required>
+                <label class="block mb-1">Nama</label>
+                <input type="text" name="nama" class="w-full p-2 border rounded focus:ring focus:ring-green-300" required>
             </div>
             <div class="mb-4">
-                <label>Email</label>
-                <input type="email" name="email" class="w-full p-2 border rounded" required>
+                <label class="block mb-1">Email</label>
+                <input type="email" name="email" class="w-full p-2 border rounded focus:ring focus:ring-green-300" required>
             </div>
             <div class="mb-4">
-                <label>Password</label>
-                <input type="password" name="password" class="w-full p-2 border rounded" required>
+                <label class="block mb-1">Password</label>
+                <input type="password" name="password" class="w-full p-2 border rounded focus:ring focus:ring-green-300" required>
             </div>
             <div class="mb-4">
-                <label>Konfirmasi Password</label>
-                <input type="password" name="password_confirmation" class="w-full p-2 border rounded" required>
+                <label class="block mb-1">Konfirmasi Password</label>
+                <input type="password" name="password_confirmation" class="w-full p-2 border rounded focus:ring focus:ring-green-300" required>
             </div>
-            <button class="bg-green-500 text-white w-full p-2 rounded">Register</button>
+            <button class="bg-green-500 hover:bg-green-600 text-white w-full p-2 rounded transition">
+                Register
+            </button>
         </form>
 
-        <p class="mt-4 text-center">
-            Sudah punya akun? <a href="/login" class="text-blue-500">Login</a>
+        <p class="mt-4 text-center text-gray-600">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="text-blue-500 hover:underline">Login</a>
         </p>
     </div>
 </body>

@@ -1,26 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Resep Masakan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="flex items-center justify-center h-screen bg-gray-100">
-    <div class="bg-white p-8 rounded-lg shadow-lg w-96 text-center">
-        <h2 class="text-2xl font-bold mb-6">Selamat Datang, {{ session('user') }}</h2>
-
-        <div class="flex justify-between">
-            <!-- Tombol Logout -->
-            <a href="/logout" class="bg-red-500 text-white p-2 rounded hover:bg-red-600">Logout</a>
-
-            <!-- Tombol Hapus Akun -->
-            <form action="{{ route('delete.account') }}" method="POST" onsubmit="return confirm('Yakin ingin hapus akun?')">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="bg-gray-700 text-white p-2 rounded hover:bg-gray-900">
-                    Hapus Akun
-                </button>
-            </form>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">Resep Masakan</a>
+            <div class="d-flex">
+                <span class="text-white me-3">
+                    👋 Halo, {{ session('user') }}
+                </span>
+                <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
         </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-4">
+        <h2 class="mb-4">Daftar Resep</h2>
+
+        <!-- Search -->
+        <form method="GET" action="/dashboard" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Cari resep..." value="{{ request('search') }}">
+                <button type="submit" class="btn btn-primary">Cari</button>
+            </div>
+        </form>
+
+        <!-- Tabel Resep -->
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Makanan</th>
+                    <th>Asal</th>
+                    <th>Deskripsi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($resep as $item)
+                    <tr>
+                        <td>{{ $item->id_resep }}</td>
+                        <td>{{ $item->nama_makanan }}</td>
+                        <td>{{ $item->asal_makanan }}</td>
+                        <td>{{ $item->deskripsi }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center">Belum ada resep.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 </body>
 </html>

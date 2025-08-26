@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Resep extends Model
 {
-       use HasFactory;
+    use HasFactory;
 
-    protected $table = 'resep';        // nama tabel
-    protected $primaryKey = 'id_resep'; // primary key custom
+    protected $table = 'resep';
+    protected $primaryKey = 'id_resep';
+    public $timestamps = false;
 
-    protected $fillable = ['deskripsi', 'asal_makanan', 'nama_makanan'];
+    protected $fillable = ['nama_makanan', 'deskripsi', 'asal_makanan'];
 }

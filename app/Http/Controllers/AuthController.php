@@ -13,16 +13,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request) {
-        $user = UserLogin::where('email', $request->email)->first();
-
-        if ($user && Hash::check($request->password, $user->password)) {
-            Session::put('user', $user->nama);
-            return redirect('/dashboard');
-        }
-
-        return back()->withErrors(['email' => 'Email atau password salah']);
-    }
+   
 
     public function showRegister() {
         return view('auth.register');
@@ -43,7 +34,21 @@ class AuthController extends Controller
 
         return redirect('/login')->with('success', 'Registrasi berhasil, silakan login.');
     }
-    public function deleteAccount(Request $request)
+
+    public function login(Request $request) {
+    $user = UserLogin::where('email', $request->email)->first();
+
+    if ($user && Hash::check($request->password, $user->password)) {
+        Session::put('user', $user->nama);
+
+        // ✅ arahkan ke route dashboard
+        return redirect()->route('dashboard');
+    }
+
+    return back()->withErrors(['email' => 'Email atau password salah']);
+}
+
+public function deleteAccount(Request $request)
 {
     $userName = session('user');
     $user = UserLogin::where('nama', $userName)->first();
@@ -54,7 +59,11 @@ class AuthController extends Controller
         return redirect('/register')->with('success', 'Akun berhasil dihapus.');
     }
 
-    return redirect('/dashboard')->withErrors(['error' => 'Akun tidak ditemukan.']);
-}
+    // ✅ kalau akun tidak ada, arahkan ke dashboard
+   return redirect()->route('dashboard')->withErrors(['error' => 'Akun tidak ditemukan.']);
 
+
+
+
+}
 }

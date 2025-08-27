@@ -1,46 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Resep - MAMASAK</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h2>Edit Resep</h2>
-        <form action="{{ route('resep.update', $resep->id_resep) }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            @method('PUT')
+@extends('layouts.app')
 
-            <div class="mb-3">
-                <label for="nama_makanan" class="form-label">Nama Makanan</label>
-                <input type="text" name="nama_makanan" class="form-control" value="{{ old('nama_makanan', $resep->nama_makanan) }}" required>
-            </div>
+@section('title', 'Edit Resep')
 
-            <div class="mb-3">
-                <label for="asal_makanan" class="form-label">Asal Makanan</label>
-                <input type="text" name="asal_makanan" class="form-control" value="{{ old('asal_makanan', $resep->asal_makanan) }}" required>
-            </div>
+@section('content')
+<div class="card shadow p-4">
+    <h3 class="mb-4">Edit Resep</h3>
 
-            <div class="mb-3">
-                <label for="deskripsi" class="form-label">Deskripsi</label>
-                <textarea name="deskripsi" class="form-control" rows="4" required>{{ old('deskripsi', $resep->deskripsi) }}</textarea>
-            </div>
+    {{-- Tampilkan error validasi --}}
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-            <div class="mb-3">
-                <label for="gambar" class="form-label">Gambar (opsional)</label>
-                @if($resep->gambar)
-                    <div class="mb-2">
-                        <img src="{{ asset('images/'.$resep->gambar) }}" width="100" alt="gambar">
-                    </div>
-                @endif
-                <input type="file" name="gambar" class="form-control">
-            </div>
+    <form action="{{ route('resep.update', $resep->id_resep) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
 
-            <button type="submit" class="btn btn-success">Update</button>
-            <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
-        </form>
-    </div>
-</body>
-</html>
+        <div class="mb-3">
+            <label for="nama_makanan" class="form-label">Nama Makanan</label>
+            <input type="text" name="nama_makanan" id="nama_makanan" 
+                   class="form-control" value="{{ old('nama_makanan', $resep->nama_makanan) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="asal_makanan" class="form-label">Asal Makanan</label>
+            <input type="text" name="asal_makanan" id="asal_makanan" 
+                   class="form-control" value="{{ old('asal_makanan', $resep->asal_makanan) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="deskripsi" class="form-label">Deskripsi</label>
+            <textarea name="deskripsi" id="deskripsi" rows="4" class="form-control">{{ old('deskripsi', $resep->deskripsi) }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Gambar Saat Ini</label><br>
+            @if($resep->gambar)
+                <img src="{{ asset('images/'.$resep->gambar) }}" alt="Gambar Resep" width="120" class="rounded mb-2">
+            @else
+                <p class="text-muted">Belum ada gambar</p>
+            @endif
+        </div>
+
+        <div class="mb-3">
+            <label for="gambar" class="form-label">Upload Gambar Baru (opsional)</label>
+            <input type="file" name="gambar" id="gambar" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="{{ route('makanan.saya') }}" class="btn btn-secondary">Batal</a>
+    </form>
+</div>
+@endsection

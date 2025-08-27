@@ -6,23 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('user_login', function (Blueprint $table) {
-        $table->id('id_user'); //primary key
-        $table->string('email', 100)->unique(); // Email unik
-        $table->string('nama', 100);         // Nama user
-        $table->string('password');          // Password (hash bcrypt)
-        $table->timestamps();//update 
+            $table->id(); // Primary key -> unsignedBigInteger
+            $table->string('nama', 100);
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->timestamps(); // created_at & updated_at
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('user_login');

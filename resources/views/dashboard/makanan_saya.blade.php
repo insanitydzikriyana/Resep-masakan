@@ -1,71 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Makanan Saya - MAMASAK</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-light bg-light shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/dashboard">MAMASAK</a>
-            <div class="d-flex">
-                <span class="me-3">👋 Halo, {{ session('user') }}</span>
-                <a href="/logout" class="btn btn-outline-dark btn-sm">Logout</a>
-            </div>
+@extends('layouts.app')
+
+@section('title', 'Makanan Saya')
+
+@section('content')
+<div class="card shadow p-4">
+    <h3 class="mb-4">Makanan Saya</h3>
+
+    {{-- Flash message --}}
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    @if($resepUser->isEmpty())
+        <p class="text-muted">Belum ada resep yang kamu buat.</p>
+        <a href="{{ route('resep.create') }}" class="btn btn-primary">+ Tambah Resep</a>
+    @else
+        <a href="{{ route('resep.create') }}" class="btn btn-primary mb-3">+ Tambah Resep</a>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Nama Makanan</th>
+                        <th>Asal</th>
+                        <th>Deskripsi</th>
+                        <th>Gambar</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($resepUser as $index => $r)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $r->nama_makanan }}</td>
+                            <td>{{ $r->asal_makanan }}</td>
+                            <td>{{ Str::limit($r->deskripsi, 50) }}</td>
+                            <td>
+                                @if($r->gambar)
+                                    <img src="{{ asset('images/'.$r->gambar) }}" alt="gambar" width="80" class="rounded">
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                            <td>
+                                <a href="{{ route('resep.edit', $r->id_resep) }}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <form action="{{ route('resep.destroy', $r->id_resep) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus resep ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-    </nav>
-
-    <div class="container mt-4">
-        <h4 class="mb-3">🍴 Makanan Saya</h4>
-
-        <!-- Tombol Tambah -->
-        <div class="d-flex justify-content-end mb-3">
-            <a href="{{ route('resep.create') }}" class="btn btn-primary rounded-pill">
-                + Tambah Makanan
-            </a>
-        </div>
-
-        @forelse($resepUser as $item)
-            <div class="card mb-3 shadow-sm">
-                <div class="card-body d-flex align-items-center">
-                    {{-- Gambar --}}
-                    @if($item->gambar)
-                        <img src="{{ asset('images/' . $item->gambar) }}" 
-                             alt="Gambar {{ $item->nama_makanan }}" 
-                             class="me-3 rounded" 
-                             style="width:60px; height:60px; object-fit:cover;">
-                    @else
-                        <img src="{{ asset('images/noimage.png') }}" 
-                             alt="No Image" 
-                             class="me-3 rounded" 
-                             style="width:60px; height:60px; object-fit:cover;">
-                    @endif
-
-                    {{-- Detail --}}
-                    <div class="flex-grow-1">
-                        <h5 class="mb-1">{{ $item->nama_makanan }}</h5>
-                        <p class="mb-1 text-muted">{{ $item->deskripsi }}</p>
-                        <small class="text-secondary">Asal: {{ $item->asal_makanan }}</small>
-                    </div>
-
-                    {{-- Aksi --}}
-                    <div>
-                        <a href="{{ route('resep.edit', $item->id_resep) }}" class="btn btn-sm btn-warning">Edit</a>
-                        <form action="{{ route('resep.destroy', $item->id_resep) }}" method="POST" 
-                              onsubmit="return confirm('Yakin mau hapus resep ini?')" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <p class="text-center text-muted">Belum ada resep kamu.</p>
-        @endforelse
-    </div>
-</body>
-</html>
+    @endif
+</div>
+@endsection

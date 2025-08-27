@@ -13,5 +13,17 @@ class Resep extends Model
     protected $primaryKey = 'id_resep';
     public $timestamps = false;
 
-    protected $fillable = ['nama_makanan', 'deskripsi', 'asal_makanan','gambar'];
+    protected $fillable = [
+        'id_user',
+        'nama_makanan',
+        'asal_makanan',
+        'deskripsi',
+        'gambar',
+    ];
+
+    // Relasi ke UserLogin (setiap resep dimiliki oleh 1 user)
+    public function user()
+    {
+        return $this->belongsTo(UserLogin::class, 'id_user', 'id');
+    }
 }

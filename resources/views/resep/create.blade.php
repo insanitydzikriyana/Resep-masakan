@@ -1,44 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Makanan - MAMASAK</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h3 class="mb-4">Tambah Makanan</h3>
+@extends('layouts.app')
 
-        <form action="{{ route('resep.store') }}" method="POST" enctype="multipart/form-data">
-    @csrf
-    {{-- Nama --}}
-    <div class="mb-3">
-        <label for="nama_makanan" class="form-label">Nama Makanan</label>
-        <input type="text" class="form-control" id="nama_makanan" name="nama_makanan" required>
-    </div>
+@section('title', 'Tambah Resep')
 
-    {{-- Asal --}}
-    <div class="mb-3">
-        <label for="asal_makanan" class="form-label">Asal Makanan</label>
-        <input type="text" class="form-control" id="asal_makanan" name="asal_makanan">
-    </div>
+@section('content')
+<div class="card shadow p-4">
+    <h3 class="mb-4">Tambah Resep Baru</h3>
 
-    {{-- Deskripsi --}}
-    <div class="mb-3">
-        <label for="deskripsi" class="form-label">Deskripsi</label>
-        <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3" required></textarea>
-    </div>
+    {{-- Pesan error validasi --}}
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <strong>Terjadi kesalahan!</strong>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $e)
+                    <li>{{ $e }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    {{-- Upload Gambar --}}
-    <div class="mb-3">
-        <label for="gambar" class="form-label">Upload Gambar</label>
-        <input type="file" class="form-control" id="gambar" name="gambar">
-    </div>
+    <form action="{{ route('resep.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
-    <button type="submit" class="btn btn-success">Simpan</button>
-    <a href="{{ route('dashboard') }}" class="btn btn-secondary">Batal</a>
-</form>
+        <div class="mb-3">
+            <label for="nama_makanan" class="form-label">Nama Makanan</label>
+            <input type="text" name="nama_makanan" id="nama_makanan" class="form-control" value="{{ old('nama_makanan') }}" required>
+        </div>
 
-</body>
-</html>
+        <div class="mb-3">
+            <label for="asal_makanan" class="form-label">Asal Makanan</label>
+            <input type="text" name="asal_makanan" id="asal_makanan" class="form-control" value="{{ old('asal_makanan') }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="deskripsi" class="form-label">Deskripsi</label>
+            <textarea name="deskripsi" id="deskripsi" rows="3" class="form-control">{{ old('deskripsi') }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="gambar" class="form-label">Upload Gambar</label>
+            <input type="file" name="gambar" id="gambar" class="form-control">
+            <small class="text-muted">Format: jpg, jpeg, png. Max 2MB</small>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ route('makanan.saya') }}" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+    </form>
+</div>
+@endsection

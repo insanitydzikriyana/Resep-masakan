@@ -12,11 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('resep', function (Blueprint $table) {
-            $table->id('id_resep'); //primary key
-            $table->text('deskripsi')->nullable();//atribut ada isinya atau kosong
-            $table->string('asal_makanan', 100);//atribut
-            $table->string('nama_makanan', 100);//atribut
+            $table->id('id_resep'); // primary key
+            $table->unsignedBigInteger('id_user'); // foreign key ke user
+            $table->string('nama_makanan', 100);
+            $table->string('asal_makanan', 100);
+            $table->text('deskripsi')->nullable();
+            $table->string('gambar')->nullable(); // kalau ada upload gambar
             $table->timestamps();
+
+            // relasi ke tabel users (kalau table kamu namanya user_login tinggal sesuaikan)
+            $table->foreign('id_user')->references('id_user')->on('user_login')->onDelete('cascade');
         });
     }
 

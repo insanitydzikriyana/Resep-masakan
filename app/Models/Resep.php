@@ -13,5 +13,5 @@ class Resep extends Model
     protected $primaryKey = 'id_resep';
     public $timestamps = false;
 
-    protected $fillable = ['nama_makanan', 'deskripsi', 'asal_makanan'];
+    protected $fillable = ['nama_makanan', 'deskripsi', 'asal_makanan','gambar'];
 }

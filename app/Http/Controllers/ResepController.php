@@ -107,6 +107,17 @@ public function update(Request $request, $id)
 
     return redirect()->route('makanan.saya')->with('success', 'Resep berhasil diperbarui!');
 }
+    public function destroy($id){
+        $resep = resep::findorfail($id);
+        if ($resep->gambar){
+            $path = public_path('images/',$resep->gambar);
+            if(is_file($path)){
+                unlink($path);
+            }
+        }
+        $resep->delete();
+        return redirect()->route('makanan.saya')->with('success','Resep Telah Di Hapus');
 
-
+    }
 }
+

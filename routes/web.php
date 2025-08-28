@@ -3,6 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ResepController;
+use App\Http\Controllers\ProfileController;
+
+Route::get('/profile', [ProfileController::class, 'index'])
+    ->middleware('auth.session')
+    ->name('profile.index');
+
+Route::post('/profile/update-foto', [ProfileController::class, 'updatePhoto'])->name('profile.updateFoto');
+
+
 
 // ========================
 // AUTH ROUTES
@@ -27,3 +36,4 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/resep/{id}/edit', [ResepController::class, 'edit'])->name('resep.edit');
     Route::put('/resep/{id}', [ResepController::class, 'update'])->name('resep.update');
     Route::delete('/resep/{id}', [ResepController::class, 'destroy'])->name('resep.destroy');
+    

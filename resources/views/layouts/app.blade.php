@@ -14,7 +14,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-light bg-light shadow-sm">
         <div class="container d-flex justify-content-between align-items-center">
-            <a class="navbar-brand fw-bold" href="/dashboard">MAMASAK</a>
+            <a class="navbar-brand fw-bold" href="/dashboard">REUSED MARKET</a>
 
             <div class="d-flex align-items-center gap-3">
                 <!-- ✅ Nama user tampil hanya kalau login -->

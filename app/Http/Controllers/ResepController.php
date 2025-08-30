@@ -119,5 +119,23 @@ public function update(Request $request, $id)
         return redirect()->route('makanan.saya')->with('success','Resep Telah Di Hapus');
 
     }
+    public function kategori(Request $request, $kategori)
+{
+    $query = Resep::where('asal_makanan', $kategori);
+
+    if ($request->has('search')) {
+        $query->where('nama_makanan', 'like', '%' . $request->search . '%');
+    }
+
+    $resep = $query->latest()->get();
+
+    return view('dashboard.index', [
+        'resep' => $resep,
+        'kategoriDipilih' => $kategori,
+        'search' => $request->search
+    ]);
+}
+
+
 }
 

@@ -92,3 +92,94 @@
   transform: scaleX(1.02);
 }
 
+.card-custom {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-custom:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+.card-img-custom {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: .5rem;
+    border-top-right-radius: .5rem;
+}
+.card-custom {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-custom:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+.card-img-custom {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: .5rem;
+    border-top-right-radius: .5rem;
+}
+.kategori-card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .resep-card:hover {
+        transform: scale(1.03);
+        transition: 0.3s;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+body {
+    background: linear-gradient(135deg, #0d0d0d, #1a1a2e, #16213e);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+/* Glass Navbar */
+.glass-nav {
+    background: rgba(20, 20, 20, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sidebar */
+.offcanvas {
+    backdrop-filter: blur(10px);
+}
+
+/* Hover efek di list */
+.list-group-item {
+    transition: all 0.3s ease-in-out;
+}
+.list-group-item:hover {
+    background: rgba(30, 30, 30, 0.8);
+    transform: translateX(5px);
+}
+.search-bar {
+        display: flex;
+        gap: 10px;
+        border-radius: 50px;
+        overflow: hidden;
+        background: #fff;
+        padding: 5px 15px;
+    }
+    .slider-img {
+        object-fit: cover;
+        height: 400px;
+    }
+    .kategori-card {
+        transition: 0.3s;
+        background: #fff;
+    }
+    .kategori-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .resep-card {
+        transition: 0.3s;
+    }
+    .resep-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+

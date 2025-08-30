@@ -10,6 +10,8 @@ Route::get('/profile', [ProfileController::class, 'index'])
     ->name('profile.index');
 
 Route::post('/profile/update-foto', [ProfileController::class, 'updatePhoto'])->name('profile.updateFoto');
+Route::get('/kategori/{kategori}', [\App\Http\Controllers\ResepController::class, 'kategori'])->name('kategori.show');
+
 
 
 

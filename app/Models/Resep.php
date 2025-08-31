@@ -2,17 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Resep extends Model
 {
-    use HasFactory;
-
+    // Nama tabel
     protected $table = 'resep';
+
+    // Primary key
     protected $primaryKey = 'id_resep';
+
+    // Kalau bukan auto-increment (misalnya UUID), set false
+    public $incrementing = true;
+
+    // Kalau primary key bukan integer, ganti jadi string
+    protected $keyType = 'int';
+
+    // Tabelmu gak ada created_at & updated_at → disable timestamps
     public $timestamps = false;
 
+    // Kolom yang bisa diisi massal
     protected $fillable = [
         'id_user',
         'nama_makanan',
@@ -20,10 +29,4 @@ class Resep extends Model
         'deskripsi',
         'gambar',
     ];
-
-    // Relasi ke UserLogin (setiap resep dimiliki oleh 1 user)
-    public function user()
-    {
-        return $this->belongsTo(UserLogin::class, 'id_user', 'id');
-    }
 }

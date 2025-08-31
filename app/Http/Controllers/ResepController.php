@@ -62,18 +62,17 @@ $data['gambar'] = $filename;
     return redirect()->route('makanan.saya')->with('success', 'Resep berhasil ditambahkan!');
 }
 
-  public function makananSaya()
+public function makananSaya()
 {
-    $idUser = session('id_user');
+    
+    $userId = session('id_user'); // ini harus ada saat login
+    $reseps = Resep::where('id_user', $userId)
+                   ->orderBy('id_resep', 'desc')
+                   ->get();
 
-    // Ambil user login
-    $user = \App\Models\UserLogin::find($idUser);
-
-    // Ambil resep milik user dengan relasi
-    $resepUser = $user ? $user->resep : collect();
-
-    return view('dashboard.makanan_saya', compact('resepUser'));
+    return view('dashboard.makanan_saya', compact('reseps'));
 }
+
 public function edit($id)
 {
     $resep = Resep::findOrFail($id);
@@ -107,18 +106,23 @@ public function update(Request $request, $id)
 
     return redirect()->route('makanan.saya')->with('success', 'Resep berhasil diperbarui!');
 }
-    public function destroy($id){
-        $resep = resep::findorfail($id);
-        if ($resep->gambar){
-            $path = public_path('images/',$resep->gambar);
-            if(is_file($path)){
-                unlink($path);
-            }
-        }
-        $resep->delete();
-        return redirect()->route('makanan.saya')->with('success','Resep Telah Di Hapus');
+   public function destroy($id)
+{
+    $resep = Resep::findOrFail($id);
 
+    // hapus gambar jika ada
+    if ($resep->gambar) {
+        $path = public_path('images/' . $resep->gambar);
+        if (file_exists($path)) {
+            unlink($path);
+        }
     }
+
+    $resep->delete();
+
+    return redirect()->route('makanan.saya')->with('success', 'Resep berhasil dihapus!');
+}
+
     public function kategori(Request $request, $kategori)
 {
     $query = Resep::where('asal_makanan', $kategori);

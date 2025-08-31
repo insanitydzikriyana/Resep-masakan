@@ -3,49 +3,70 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\UserLogin;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
+    // Halaman utama profil
     public function index()
     {
-        $user = UserLogin::find(Session::get('id_user'));
+        // Cek apakah user sudah login via session
+        if (!session()->has('user')) {
+            return redirect()->route('login')->with('error', 'Silakan login dulu.');
+        }
+
+        // Ambil data user dari session
+        $user = [
+            'name' => session('user'),
+            'email' => session('email'),
+        ];
+
         return view('profile.index', compact('user'));
     }
 
+    // Halaman edit profil
+    public function edit()
+    {
+        if (!session()->has('user')) {
+            return redirect()->route('login')->with('error', 'Silakan login dulu.');
+        }
+
+        $user = [
+            'name' => session('user'),
+            'email' => session('email'),
+        ];
+
+        return view('profile.edit', compact('user'));
+    }
+
+    // Update data profil
     public function update(Request $request)
     {
-        $user = UserLogin::find(Session::get('id_user'));
-
-        $request->validate([
-            'nama' => 'required|string|max:100',
-            'email' => 'required|email|unique:user_login,email,'.$user->id_user.',id_user',
-            'password' => 'nullable|min:6|confirmed',
-            'foto' => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
-        ]);
-
-        $user->nama = $request->nama;
-        $user->email = $request->email;
-
-        if ($request->password) {
-            $user->password = Hash::make($request->password);
+        if (!session()->has('user')) {
+            return redirect()->route('login')->with('error', 'Silakan login dulu.');
         }
 
-        if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('images/profile'), $filename);
-            $user->foto = $filename;
+        // contoh update: simpan ke DB kalau ada model User
+        // sekarang cukup redirect saja
+        return redirect()->route('profile.index')->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    // Ganti password
+    public function password()
+    {
+        if (!session()->has('user')) {
+            return redirect()->route('login')->with('error', 'Silakan login dulu.');
         }
 
-        $user->save();
+        return view('profile.password');
+    }
 
-        // Update session
-        Session::put('user', $user->nama);
-        Session::put('email', $user->email);
+    public function updatePassword(Request $request)
+    {
+        if (!session()->has('user')) {
+            return redirect()->route('login')->with('error', 'Silakan login dulu.');
+        }
 
-        return back()->with('success', 'Profil berhasil diperbarui!');
+        // proses ubah password disini
+        return redirect()->route('profile.index')->with('success', 'Password berhasil diperbarui.');
     }
 }

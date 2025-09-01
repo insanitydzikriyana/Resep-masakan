@@ -3,49 +3,81 @@
 @section('title', 'Tambah Resep')
 
 @section('content')
-<div class="card shadow p-4">
-    <h3 class="mb-4">Tambah Resep Baru</h3>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-    {{-- Pesan error validasi --}}
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <strong>Terjadi kesalahan!</strong>
-            <ul class="mb-0">
-                @foreach ($errors->all() as $e)
-                    <li>{{ $e }}</li>
-                @endforeach
-            </ul>
+            <!-- Card -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient text-white rounded-top-4" 
+                     style="background: linear-gradient(90deg, #0d6efd, #6610f2);">
+                    <h4 class="mb-0 fw-bold">➕ Tambah Resep Baru</h4>
+                </div>
+
+                <div class="card-body p-4 bg-light">
+
+                    <!-- Form -->
+                    <form action="{{ route('resep.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+
+                        <!-- Nama Makanan -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">🍽️ Nama Makanan</label>
+                            <input type="text" name="nama_makanan" class="form-control text-dark" placeholder="Contoh: Rendang" required>
+                        </div>
+
+                        <!-- Asal Makanan -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">🌍 Asal Makanan</label>
+                            <input type="text" name="asal_makanan" class="form-control text-dark" placeholder="Contoh: Padang" required>
+                        </div>
+
+                        <!-- Deskripsi -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">📝 Deskripsi</label>
+                            <textarea name="deskripsi" class="form-control text-dark" rows="3" placeholder="Ceritakan tentang makanan ini..."></textarea>
+                        </div>
+
+                        <!-- Bahan -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">🥗 Bahan-bahan <small class="text-muted">(pisahkan dengan Enter)</small></label>
+                            <textarea name="bahan" class="form-control text-dark" rows="4" placeholder="Contoh: 
+- 500gr daging sapi
+- 2 siung bawang putih
+- 3 sdm kecap manis"></textarea>
+                        </div>
+
+                        <!-- Cara Memasak -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">👨‍🍳 Cara Memasak <small class="text-muted">(pisahkan dengan Enter)</small></label>
+                            <textarea name="cara_masak" class="form-control text-dark" rows="6" placeholder="Contoh: 
+1. Haluskan bumbu
+2. Tumis hingga harum
+3. Masukkan daging dan masak hingga matang"></textarea>
+                        </div>
+
+                        <!-- Upload Gambar -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">📷 Upload Gambar</label>
+                            <input type="file" name="gambar" class="form-control text-dark">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ route('makanan.saya') }}" class="btn btn-outline-secondary px-4 rounded-pill">
+                                Batal
+                            </a>
+                            <button type="submit" class="btn btn-success px-4 rounded-pill">
+                                💾 Simpan Resep
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+            <!-- End Card -->
+
         </div>
-    @endif
-
-    <form action="{{ route('resep.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
-
-        <div class="mb-3">
-            <label for="nama_makanan" class="form-label">Nama Makanan</label>
-            <input type="text" name="nama_makanan" id="nama_makanan" class="form-control" value="{{ old('nama_makanan') }}" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="asal_makanan" class="form-label">Asal Makanan</label>
-            <input type="text" name="asal_makanan" id="asal_makanan" class="form-control" value="{{ old('asal_makanan') }}" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="deskripsi" class="form-label">Deskripsi</label>
-            <textarea name="deskripsi" id="deskripsi" rows="3" class="form-control">{{ old('deskripsi') }}</textarea>
-        </div>
-
-        <div class="mb-3">
-            <label for="gambar" class="form-label">Upload Gambar</label>
-            <input type="file" name="gambar" id="gambar" class="form-control">
-            <small class="text-muted">Format: jpg, jpeg, png. Max 2MB</small>
-        </div>
-
-        <div class="d-flex justify-content-between">
-            <a href="{{ route('makanan.saya') }}" class="btn btn-secondary">Batal</a>
-            <button type="submit" class="btn btn-primary">Simpan</button>
-        </div>
-    </form>
+    </div>
 </div>
 @endsection

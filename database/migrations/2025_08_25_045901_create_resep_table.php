@@ -9,14 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('resep', function (Blueprint $table) {
-            $table->id('id_resep'); // Primary key
-            $table->unsignedBigInteger('id_user'); // Foreign key ke user_login
+            $table->id('id_resep');
+            $table->unsignedBigInteger('id_user'); // FK ke user_login
             $table->string('nama_makanan', 100);
             $table->string('asal_makanan', 100);
             $table->text('deskripsi')->nullable();
+            $table->text('bahan')->nullable();
+            $table->text('cara_masak')->nullable();
             $table->string('gambar')->nullable();
 
-            // Foreign Key Constraint
             $table->foreign('id_user')
                   ->references('id')
                   ->on('user_login')

@@ -76,24 +76,31 @@
     <!-- 🍴 Resep Terbaru -->
     <h4 class="fw-bold text-center mb-4">🍴 Resep Terbaru</h4>
     <div class="row g-4">
-        @forelse($resep as $item)
-        <div class="col-md-3 col-sm-6">
-            <div class="card border-0 shadow-sm h-100 rounded-4 resep-card">
-                <img src="{{ asset('images/' . ($item->gambar ?? 'default.png')) }}" class="card-img-top rounded-top-4" style="height:180px;object-fit:cover">
-                <div class="card-body">
-                    <h6 class="card-title fw-bold">{{ $item->nama_makanan }}</h6>
-                    <p class="text-muted small mb-1">Asal: {{ $item->asal_makanan }}</p>
-                    <p class="small">{{ Str::limit($item->deskripsi, 60) }}</p>
-                    <a href="#" class="btn btn-sm btn-primary rounded-pill px-3 mt-2">Lihat Resep</a>
-                </div>
-            </div>
+      @forelse($resep as $item)
+<div class="col-md-3 col-sm-6">
+    <div class="card border-0 shadow-sm h-100 rounded-4 resep-card">
+        <img src="{{ asset('images/' . ($item->gambar ?? 'default.png')) }}" 
+             class="card-img-top rounded-top-4" 
+             style="height:180px;object-fit:cover">
+        <div class="card-body">
+            <h6 class="card-title fw-bold">{{ $item->nama_makanan }}</h6>
+            <p class="text-muted small mb-1">Asal: {{ $item->asal_makanan }}</p>
+            <p class="small">{{ Str::limit($item->deskripsi, 60) }}</p>
+
+            {{-- ✅ perbaikan: pakai id_resep --}}
+            <a href="{{ route('reseps.show', $item->id_resep) }}" 
+               class="btn btn-sm btn-primary rounded-pill px-3 mt-2">
+               Lihat Resep
+            </a>
         </div>
-        @empty
-        <div class="col-12 text-center py-5">
-            <p class="text-muted">😢 Belum ada resep ditemukan.</p>
-        </div>
-        @endforelse
     </div>
+</div>
+@empty
+<div class="col-12 text-center py-5">
+    <p class="text-muted">😢 Belum ada resep ditemukan.</p>
+</div>
+@endforelse
+
 
 </div>
 

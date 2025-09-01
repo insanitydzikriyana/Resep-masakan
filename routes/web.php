@@ -23,6 +23,9 @@ Route::get('/', [ResepController::class, 'index'])->name('dashboard');
 Route::get('/dashboard', [ResepController::class, 'index']); // alias
 Route::get('/kategori/{nama}', [KategoriController::class, 'show'])->name('kategori.show');
 
+// Detail resep
+Route::get('/reseps/{id}', [ResepController::class, 'show'])->name('reseps.show');
+
 // ========================
 // HALAMAN KHUSUS LOGIN
 // ========================
@@ -36,6 +39,8 @@ Route::middleware([CekLogin::class])->group(function () {
     Route::get('/resep/{id}/edit', [ResepController::class, 'edit'])->name('resep.edit');
     Route::put('/resep/{id}', [ResepController::class, 'update'])->name('resep.update');
     Route::delete('/resep/{id}', [ResepController::class, 'destroy'])->name('resep.destroy');
+    
+
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');

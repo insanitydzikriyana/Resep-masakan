@@ -191,3 +191,15 @@ body {
 .modal {
     z-index: 2000 !important; /* modal paling atas */
 }
+
+input.form-control,
+textarea.form-control {
+    color: #212529 !important; /* isi teks hitam */
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #495057 !important; /* placeholder abu gelap */
+    opacity: 1;
+}
+

@@ -3,93 +3,70 @@
 @section('title', 'Makanan Saya')
 
 @section('content')
-<div class="container mt-4">
-    {{-- Header --}}
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">🍽️ Resep Saya</h2>
-        <a href="{{ route('resep.create') }}" class="btn btn-primary rounded-pill">
-            + Tambah Resep
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">🍽️ Resep Saya</h2>
+
+    {{-- Alert Success --}}
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    {{-- Button Tambah Resep --}}
+    <div class="mb-4">
+        <a href="{{ route('resep.create') }}" class="btn btn-success">
+            ➕ Tambah Resep
         </a>
     </div>
 
-    {{-- Pesan sukses --}}
-    @if(session('success'))
-        <div class="alert alert-success rounded-3 shadow-sm">
-            {{ session('success') }}
+    @if($reseps->isEmpty())
+        <div class="alert alert-info">
+            Kamu belum menambahkan resep. Yuk tambah resep baru! 😊
         </div>
-    @endif
-
-    {{-- Grid Resep --}}
-    <div class="row g-4">
-        @forelse($reseps as $item)
-            <div class="col-md-4 col-sm-6">
-                <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
-                    
-                    {{-- Gambar Resep --}}
-                    @if($item->gambar)
-                        <img src="{{ asset('images/'.$item->gambar) }}" 
+    @else
+        <div class="row g-4">
+            @foreach($reseps as $resep)
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        {{-- Gambar --}}
+                        <img src="{{ asset('images/' . ($resep->gambar ?? 'default.png')) }}" 
                              class="card-img-top" 
-                             alt="{{ $item->nama_makanan }}" 
-                             style="height:200px;object-fit:cover;">
-                    @else
-                        <img src="https://via.placeholder.com/400x200?text=No+Image" 
-                             class="card-img-top" 
-                             alt="No Image">
-                    @endif
+                             alt="{{ $resep->nama_makanan }}" 
+                             style="height:200px; object-fit:cover;">
 
-                    {{-- Body --}}
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="fw-bold">{{ $item->nama_makanan }}</h5>
-                        <p class="text-muted small mb-1">Asal: {{ $item->asal_makanan }}</p>
-                        <p class="small flex-grow-1">{{ Str::limit($item->deskripsi, 80) }}</p>
+                        {{-- Isi Card --}}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ $resep->nama_makanan }}</h5>
+                            <p class="text-muted">Asal: {{ $resep->asal_makanan }}</p>
 
-                        {{-- Tombol aksi --}}
-                        <div class="d-flex justify-content-between mt-3">
-                            <a href="{{ route('resep.edit', $item->id_resep) }}" 
-                               class="btn btn-sm btn-outline-primary rounded-pill">
-                                ✏ Edit
-                            </a>
+                            <p class="card-text text-truncate" style="max-height: 60px;">
+                                {{ $resep->deskripsi }}
+                            </p>
 
-                            <button type="button" 
-                                    class="btn btn-sm btn-outline-danger rounded-pill" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#hapusModal{{ $item->id_resep }}">
-                                🗑 Hapus
-                            </button>
+                            <div class="mt-auto">
+                                <a href="{{ route('reseps.show', $resep->id_resep) }}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    👀 Detail
+                                </a>
+                                <a href="{{ route('resep.edit', $resep->id_resep) }}" 
+                                   class="btn btn-sm btn-warning">
+                                    ✏️ Edit
+                                </a>
+                                <form action="{{ route('resep.destroy', $resep->id_resep) }}" 
+                                      method="POST" 
+                                      class="d-inline"
+                                      onsubmit="return confirm('Yakin mau hapus resep ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        🗑 Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            {{-- Modal Konfirmasi Hapus --}}
-            <div class="modal fade" id="hapusModal{{ $item->id_resep }}" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog">
-                    <form action="{{ route('resep.destroy', $item->id_resep) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <div class="modal-content rounded-4 shadow-lg">
-                            <div class="modal-header bg-danger text-white rounded-top-4">
-                                <h5 class="modal-title">Konfirmasi Hapus</h5>
-                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                Yakin ingin menghapus resep <strong>{{ $item->nama_makanan }}</strong>?
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Batal</button>
-                                <button type="submit" class="btn btn-danger rounded-pill">Ya, Hapus</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        @empty
-            <div class="col-12">
-                <div class="alert alert-info text-center rounded-4 shadow-sm">
-                    😢 Belum ada resep buatanmu. Yuk tambah resep pertama!
-                </div>
-            </div>
-        @endforelse
-    </div>
+            @endforeach
+        </div>
+    @endif
 </div>
 @endsection
